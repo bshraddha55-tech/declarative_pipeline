@@ -1,2 +1,0 @@
-hello this is my first declarative pipeline
-Building through maven
