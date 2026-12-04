@@ -1,0 +1,32 @@
+pipeline{
+    agent{
+        node {
+            label 'built-in'
+    }
+    }
+    
+    stages{
+        stage('Checkout'){
+            steps{
+                echo 'This is git clone stage'
+                sh 'rm -rf *'
+                sh 'pwd'
+                sh 'git clone https://github.com/bshraddha55-tech/declarative_pipeline.git'
+            }
+        }
+        stage('Build'){
+            steps{
+                echo 'This is build stage'
+                sh 'pwd'
+                sh 'cd declarative_pipeline && mvn clean package'
+            }
+        }
+        stage('Test'){
+            steps{
+                echo 'This is test stage'
+                sh 'pwd'
+                sh 'cd declarative_pipeline && java -cp target/declarative_pipeline_maven_jenkins_project-1.0-SNAPSHOT.jar com.app.App'
+            }
+        }
+    }
+}
